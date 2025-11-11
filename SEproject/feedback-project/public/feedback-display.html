@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Display</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the display page */
+        .container { max-width: 800px; }
+        .average-stats {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .average-stats h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 500;
+        }
+        .average-rating-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .feedback-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent-color);
+        }
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .feedback-card p {
+            margin: 5px 0;
+        }
+        .feedback-comment {
+            font-style: italic;
+            color: var(--primary-color);
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        .star-filled { color: #ffc107; font-size: 1.5rem; }
+        .star-empty { color: #cbd5e0; font-size: 1.5rem; }
+        .meta-data {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Collected Customer Feedback</h1>
+
+        <div class="average-stats">
+            <h2>Average Rating:</h2>
+            <span id="averageRating" class="average-rating-value">...</span>
+        </div>
+        
+        <div id="feedbackList">
+            <p id="loadingMessage" style="text-align: center;">Loading feedback...</p>
+        </div>
+
+        <a href="/" class="nav-link">Back to Submit Feedback</a>
+    </div>
+
+    <script>
+        function renderStarRating(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                // Use a standard character that works well in most fonts
+                stars += `<span class="${i <= rating ? 'star-filled' : 'star-empty'}">★</span>`;
+            }
+            return stars;
+        }
+
+        async function fetchFeedback() {
+            const feedbackListDiv = document.getElementById('feedbackList');
+            const averageRatingSpan = document.getElementById('averageRating');
+            const loadingMessage = document.getElementById('loadingMessage');
+            
+            loadingMessage.style.display = 'block';
+            feedbackListDiv.innerHTML = ''; 
+            averageRatingSpan.textContent = '...';
+
+            try {
+                const response = await fetch('/api/feedback');
+                const feedbackArray = await response.json();
+
+                if (feedbackArray.length === 0) {
+                    loadingMessage.textContent = 'No feedback submitted yet.';
+                    return;
+                }
+                loadingMessage.style.display = 'none';
+
+                let totalRating = 0;
+                
+                feedbackArray.forEach(item => {
+                    totalRating += item.rating;
+
+                    const date = new Date(item.timestamp).toLocaleDateString('en-US', {
+                        year: 'numeric', month: 'short', day: 'numeric'
+                    });
+                    const name = item.name || 'Anonymous';
+                    const starsHtml = renderStarRating(item.rating);
+
+                    const card = `
+                        <div class="feedback-card">
+                            <div class="feedback-header">
+                                <span style="font-weight: 700;">${name}</span>
+                                <div class="star-display">${starsHtml}</div>
+                            </div>
+                            <p class="feedback-comment">${item.comment}</p>
+                            <div class="meta-data">
+                                Submitted: ${date} 
+                                ${item.email ? `| Email: ${item.email}` : ''}
+                            </div>
+                        </div>
+                    `;
+                    feedbackListDiv.innerHTML += card;
+                });
+
+                // Calculate and display average rating, rounded to one decimal place
+                const average = (totalRating / feedbackArray.length).toFixed(1);
+                averageRatingSpan.textContent = average;
+
+            } catch (error) {
+                console.error('Failed to fetch feedback:', error);
+                loadingMessage.textContent = 'Error loading feedback. Please check the server connection.';
+                loadingMessage.style.display = 'block';
+                averageRatingSpan.textContent = 'N/A';
+            }
+        }
+
+        fetchFeedback();
+    </script>
+</body>
+</html>
