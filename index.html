@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetbites Bakery | Premium Cakes & Pastries</title>
+    
+    <style>
+        /* CORE IDENTITY & AESTHETICS */
+        :root {
+            --color-background: #FAF0E6; /* Blush/Warm Off-White */
+            --color-primary-text: #5C4033; /* Rich Espresso Brown */
+            --color-cta-main: #B8860B; /* Subtle Gold */
+            --color-cta-secondary: #5C4033;
+            --font-serif: 'Georgia', serif; /* Elegant for Headings */
+            --font-sans: 'Helvetica Neue', sans-serif; /* Clean for Body */
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-background);
+            color: var(--color-primary-text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--color-cta-secondary);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(92, 64, 51, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--color-background);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--color-cta-secondary);
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--color-primary-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .utility-nav a { margin-left: 15px; }
+
+        /* CTA BUTTONS */
+        .cta-button {
+            padding: 15px 30px; 
+            margin: 15px 15px 0 15px; 
+            background-color: var(--color-cta-main);
+            color: var(--color-background);
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover { background-color: #A07508; }
+        
+        .cta-secondary {
+            background-color: var(--color-cta-secondary);
+        }
+        .cta-secondary:hover { background-color: #4A332A; }
+
+
+        /* LAYOUT CONTAINERS */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* HOME PAGE SECTIONS */
+        .hero {
+            height: 60vh;
+            background: url('[Placeholder: Bright, soft-focus image of a Signature Cake]') center center / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Aesthetic Correction */
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.6); 
+        }
+
+        .hero-content {
+            /* Aesthetic Correction */
+            background-color: transparent; 
+            padding: 40px;
+            border-radius: 0; 
+            box-shadow: none; 
+            color: var(--color-cta-secondary); 
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .category-item {
+            border: 1px solid rgba(92, 64, 51, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .category-item:hover { box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); }
+        .category-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* MENU/BROWSE PAGE LAYOUT */
+        .shop-layout {
+            display: flex;
+            gap: 40px;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .product-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            text-align: center;
+            padding-bottom: 15px;
+        }
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--color-cta-main);
+            margin: 5px 0;
+        }
+
+        /* PRODUCT DETAIL PAGE LAYOUT */
+        .pdp-layout {
+            display: flex;
+            gap: 60px;
+        }
+        .pdp-image { width: 50%; }
+        .pdp-details { width: 50%; }
+
+        .price-per-kg {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: -10px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: var(--color-cta-secondary);
+            color: var(--color-background);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .pdp-layout { flex-direction: column; }
+            .pdp-image, .pdp-details { width: 100%; }
+            .shop-layout { flex-direction: column; }
+            .sidebar { width: 100%; margin-bottom: 30px; }
+        }
+        @media (max-width: 600px) {
+            .category-grid { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+            .hero { height: 50vh; }
+            header { flex-wrap: wrap; }
+            nav { order: 3; width: 100%; text-align: center; padding-top: 10px; }
+            nav a { margin: 5px 10px; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Sweetbites</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu / Shop</a>
+            <a href="#custom">Custom Cakes</a>
+            <a href="#">About</a>
+        </nav>
+        <div class="utility-nav">
+            <a href="#account" title="My Account / Login">👤</a> 
+            <a href="#cart" title="Shopping Cart">🛒 (0)</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 style="font-size: 3em;">Artisanal Cakes, Crafted for You.</h1>
+                    <p>Premium pastries and custom creations for every occasion.</p>
+                    <a href="#menu" class="cta-button">ORDER NOW</a>
+                    <a href="#custom" class="cta-button cta-secondary">BUILD CUSTOM CAKE</a>
+                </div>
+            </div>
+
+            <div class="container" style="text-align: center;">
+                <h2 style="border-bottom: 2px solid var(--color-cta-main); display: inline-block; padding-bottom: 5px;">Shop by Category</h2>
+                <div class="category-grid">
+                    <a href="#menu?category=cakes" class="category-item">
+                        <img src="[Image: Elegant Cake]" alt="Cakes">
+                        <h3>Cakes (Tier 1)</h3>
+                    </a>
+                    <a href="#menu?category=pastries" class="category-item">
+                        <img src="[Image: Mixed Pastries]" alt="Pastries">
+                        <h3>Pastries & Treats (Tier 2)</h3>
+                    </a>
+                    <a href="#menu?category=bread" class="category-item">
+                        <img src="[Image: Artisan Bread]" alt="Bread">
+                        <h3>Artisan Breads (Tier 2)</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="menu" class="container">
+            <h1 style="margin-bottom: 40px;">Our Complete Menu</h1>
+            <div class="shop-layout">
+                
+                <aside class="sidebar">
+                    <h3>Filter by Price</h3>
+                    <input type="range" min="500" max="15000" value="5000" style="width: 100%; margin-bottom: 15px;">
+                    <p style="margin-top: -10px;">Current Range: KSh 500 - KSh 15,000</p>
+
+                    <h3>Categories</h3>
+                    <label><input type="checkbox" checked> Cakes</label><br>
+                    <label><input type="checkbox"> Brownies & Cookies</label><br>
+                    <label><input type="checkbox"> Tarts & Muffins</label><br>
+                    <label><input type="checkbox"> Seasonal Specials</label>
+                    
+                    <button class="cta-button cta-secondary" style="width: 100%; margin: 0;">Apply Filters</button>
+                </aside>
+
+                <section class="product-grid">
+                    <div class="product-card">
+                        <img src="[Image: Red Velvet Cake]" alt="Red Velvet">
+                        <h4>Red Velvet Signature Cake</h4>
+                        <p class="price">KSh 5,500</p>
+                        <a href="#pdp" class="cta-button" style="padding: 8px 15px; margin: 0;">View Details</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="[Image: Cinnamon Rolls]" alt="Cinnamon Rolls">
+                        <h4>Classic Cinnamon Rolls (4 pack)</h4>
+                        <p class="price">KSh 1,800</p>
+                        <a href="#pdp" class="cta-button" style="padding: 8px 15px; margin: 0;">View Details</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="[Image: Sourdough Loaf]" alt="Sourdough">
+                        <h4>Artisan Sourdough Loaf</h4>
+                        <p class="price">KSh 1,200</p>
+                        <a href="#pdp" class="cta-button" style="padding: 8px 15px; margin: 0;">View Details</a>
+                    </div>
+                    </section>
+            </div>
+        </section>
+
+
+        <section id="pdp" class="container">
+            <div class="pdp-layout">
+                
+                <section class="pdp-image">
+                    <img src="[Primary Product Image - Vanilla Bean Cake]" alt="Vanilla Cake" style="width: 100%; border-radius: 8px;">
+                    </section>
+                
+                <section class="pdp-details">
+                    <h1 style="font-size: 2.5em; margin-bottom: 10px;">The Vanilla Bean Dream</h1>
+                    
+                    <p style="font-size: 1.8em; font-weight: bold; color: var(--color-cta-main);">KSh 4,800</p>
+                    <p class="price-per-kg">**Price per KG: KSh 3,800** (Key Requirement)</p>
+                    
+                    <h3 style="margin-top: 30px;">Detailed Description</h3>
+                    <p>A light, airy vanilla sponge cake layered with a house-made vanilla bean diplomat cream and finished with our signature semi-naked buttercream. Perfect for any celebration.</p>
+                    
+                    <h3>Key Ingredients</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Premium French Vanilla Beans</li>
+                        <li>Organic Free-Range Eggs</li>
+                        <li>100% Real Buttercream</li>
+                    </ul>
+                    
+                    <div style="margin-top: 40px; border-top: 1px solid rgba(92, 64, 51, 0.1); padding-top: 20px;">
+                        <label for="quantity" style="display: block; margin-bottom: 10px; font-weight: bold;">Quantity:</label>
+                        <input type="number" id="quantity" value="1" min="1" style="padding: 10px; width: 80px; border: 1px solid var(--color-primary-text); border-radius: 4px; margin-right: 20px;">
+                        
+                        <button class="cta-button" style="padding: 15px 40px; font-size: 1.1em; margin: 0;">Add to Cart</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+        
+        <section id="account" class="container" style="padding-top: 60px;">
+            <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+
+                <h2 style="margin-bottom: 40px; border-bottom: 2px solid var(--color-cta-main); display: inline-block; padding-bottom: 5px;">Welcome to Sweetbites</h2>
+
+                <div style="display: flex; gap: 40px; text-align: left;">
+                    
+                    <div style="flex: 1; padding: 20px; border: 1px solid rgba(92, 64, 51, 0.1); border-radius: 6px;">
+                        <h3 style="margin-top: 0;">Sign In</h3>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <button class="cta-button" style="width: 100%; margin: 5px 0; background-color: #4285F4; color: white; padding: 12px 0;">Sign in with Google</button>
+                            <button class="cta-button" style="width: 100%; margin: 5px 0; background-color: #4867AA; color: white; padding: 12px 0;">Sign in with Facebook</button>
+                            <button class="cta-button" style="width: 100%; margin: 5px 0; background-color: #000000; color: white; padding: 12px 0;">Sign in with Apple</button>
+                        </div>
+
+                        <div style="text-align: center; margin: 15px 0; color: #aaa;">— OR —</div>
+
+                        <form>
+                            <label for="login-email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email</label>
+                            <input type="email" id="login-email" style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                            
+                            <label for="login-password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password</label>
+                            <input type="password" id="login-password" style="width: 95%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;">
+                            
+                            <button type="submit" class="cta-button cta-secondary" style="width: 100%; margin: 0; padding: 15px 30px;">Log In</button>
+                            <p style="text-align: center; font-size: 0.9em; margin-top: 15px;"><a href="#" style="color: var(--color-cta-main);">Forgot Password?</a></p>
+                        </form>
+                    </div>
+
+                    <div style="flex: 1; padding: 20px; border: 1px solid rgba(92, 64, 51, 0.1); border-radius: 6px;">
+                        <h3 style="margin-top: 0;">Create Account</h3>
+                        <p style="font-size: 0.95em;">Enjoy faster checkout, view order history, and save custom cake designs!</p>
+
+                        <form>
+                            <label for="register-name" style="display: block; margin-bottom: 5px; font-weight: bold;">Name</label>
+                            <input type="text" id="register-name" style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+
+                            <label for="register-email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email</label>
+                            <input type="email" id="register-email" style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                            
+                            <label for="register-password" style="display: block; margin-bottom: 5px; font-weight: bold;">Password</label>
+                            <input type="password" id="register-password" style="width: 95%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;">
+                            
+                            <button type="submit" class="cta-button" style="width: 100%; margin: 0; padding: 15px 30px;">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="custom" class="container" style="text-align: center;">
+            <h2 style="margin-bottom: 20px;">Custom Cake Builder (Step-by-Step Flow Required)</h2>
+            <p>Developer Note: This section requires the 5-step interactive form with dynamic visual preview as previously specified.</p>
+            <p style="color: red;">[Placeholder for Custom Cake Builder User Interface]</p>
+        </section>
+
+        <section id="cart" class="container" style="text-align: center;">
+            <h2 style="margin-bottom: 20px;">Shopping Cart & Checkout Flow</h2>
+            <p>Developer Note: This page supports item review, removal, coupon application, and leads into the multi-step Checkout process.</p>
+            <p style="color: red;">[Placeholder for Shopping Cart and Checkout UI]</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sweetbites Bakery. All Rights Reserved. | <a href="#" style="color: var(--color-background);">Privacy Policy</a></p>
+    </footer>
+
+</body>
+</html>
