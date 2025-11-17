@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetbites Bakery | Premium Cakes & Pastries</title>
+    
+    <style>
+        /* CORE IDENTITY & AESTHETICS */
+        :root {
+            --color-background: #FAF0E6; /* Blush/Warm Off-White */
+            --color-primary-text: #5C4033; /* Rich Espresso Brown */
+            --color-cta-main: #B8860B; /* Subtle Gold */
+            --color-cta-secondary: #5C4033;
+            --font-serif: 'Georgia', serif; /* Elegant for Headings */
+            --font-sans: 'Helvetica Neue', sans-serif; /* Clean for Body */
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-background);
+            color: var(--color-primary-text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--color-cta-secondary);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(92, 64, 51, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--color-background);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--color-cta-secondary);
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--color-primary-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .utility-nav a { margin-left: 15px; }
+
+        /* CTA BUTTONS */
+        .cta-button {
+            padding: 15px 30px; 
+            margin: 15px 15px 0 15px; 
+            background-color: var(--color-cta-main);
+            color: var(--color-background);
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover { background-color: #A07508; }
+        
+        .cta-secondary {
+            background-color: var(--color-cta-secondary);
+        }
+        .cta-secondary:hover { background-color: #4A332A; }
+
+
+        /* LAYOUT CONTAINERS */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* HOME PAGE SECTIONS */
+        .hero {
+            height: 60vh;
+            /* Using a generic uploaded image for the hero */
+            background: url('images/image_c07199.jpg') center center / cover no-repeat; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.6); 
+        }
+
+        .hero-content {
+            background-color: transparent; 
+            padding: 40px;
+            border-radius: 0; 
+            box-shadow: none; 
+            color: var(--color-cta-secondary); 
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .category-item {
+            border: 1px solid rgba(92, 64, 51, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .category-item:hover { box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); }
+        .category-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* MENU/BROWSE PAGE LAYOUT */
+        .shop-layout {
+            display: flex;
+            gap: 40px;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .product-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            text-align: center;
+            padding-bottom: 15px;
+        }
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--color-cta-main);
+            margin: 5px 0;
+        }
+
+        /* PRODUCT DETAIL PAGE LAYOUT */
+        .pdp-layout {
+            display: flex;
+            gap: 60px;
+        }
+        .pdp-image { width: 50%; }
+        .pdp-details { width: 50%; }
+
+        .price-per-kg {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: -10px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: var(--color-cta-secondary);
+            color: var(--color-background);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .pdp-layout { flex-direction: column; }
+            .pdp-image, .pdp-details { width: 100%; }
+            .shop-layout { flex-direction: column; }
+            .sidebar { width: 100%; margin-bottom: 30px; }
+        }
+        @media (max-width: 600px) {
+            .category-grid { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+            .hero { height: 50vh; }
+            header { flex-wrap: wrap; }
+            nav { order: 3; width: 100%; text-align: center; padding-top: 10px; }
+            nav a { margin: 5px 10px; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Sweetbites</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu / Shop</a>
+            <a href="#custom">Custom Cakes</a>
+            <a href="#">About</a>
+        </nav>
+        <div class="utility-nav">
+            <a href="account.html" title="My Account / Login">👤</a> 
+            <a href="#cart" title="Shopping Cart" id="cart-link">🛒 (0)</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 style="font-size: 3em;">Artisanal Cakes, Crafted for You.</h1>
+                    <p>Premium pastries and custom creations for every occasion.</p>
+                    <a href="#menu" class="cta-button">ORDER NOW</a>
+                    <a href="#custom" class="cta-button cta-secondary">BUILD CUSTOM CAKE</a>
+                </div>
+            </div>
+
+            <div class="container" style="text-align: center;">
+                <h2 style="border-bottom: 2px solid var(--color-cta-main); display: inline-block; padding-bottom: 5px;">Shop by Category</h2>
+                <div class="category-grid">
+                    <a href="#menu?category=cakes" class="category-item">
+                        <img src="images/image_2ee982.png" alt="Cakes">
+                        <h3>Cakes (Tier 1)</h3>
+                    </a>
+                    <a href="#menu?category=pastries" class="category-item">
+                        <img src="images/image_2e7fe4.png" alt="Pastries">
+                        <h3>Pastries & Treats (Tier 2)</h3>
+                    </a>
+                    <a href="#menu?category=bread" class="category-item">
+                        <img src="images/image_3c9049.png" alt="Bread">
+                        <h3>Artisan Breads (Tier 2)</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="menu" class="container">
+            <h1 style="margin-bottom: 40px;">Our Complete Menu</h1>
+            <div class="shop-layout">
+                
+                <aside class="sidebar">
+                    <h3>Filter by Price</h3>
+                    <input type="range" min="500" max="15000" value="5000" style="width: 100%; margin-bottom: 15px;">
+                    <p style="margin-top: -10px;">Current Range: KSh 500 - KSh 15,000</p>
+
+                    <h3>Categories</h3>
+                    <label><input type="checkbox" checked> Cakes</label><br>
+                    <label><input type="checkbox"> Brownies & Cookies</label><br>
+                    <label><input type="checkbox"> Tarts & Muffins</label><br>
+                    <label><input type="checkbox"> Seasonal Specials</label>
+                    
+                    <button class="cta-button cta-secondary" style="width: 100%; margin: 0;">Apply Filters</button>
+                </aside>
+
+                <section class="product-grid">
+                    
+                   <div class="product-card">
+                        <img src="images/Red_Velvet.jpeg" alt="Red Velvet Signature Cake">
+                        <h4>Red Velvet Signature Cake</h4>
+                        <p class="price">KSh 2,500</p>
+                        <a href="javascript:void(0)" onclick="addToCart('RVC002', 'Red Velvet Cake', 2500, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="images/carrot_cake.jpeg" alt="Carrot Cake">
+                        <h4>Decadent Carrot Cake (1.5KG)</h4>
+                        <p class="price">KSh 2,300</p>
+                        <a href="javascript:void(0)" onclick="addToCart('CC001', 'Decadent Carrot Cake', 2300, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="images/Chocolate_Fudge.jpeg" alt="Chocolate Fudge Cake">
+                        <h4>Rich Chocolate Fudge Cake</h4>
+                        <p class="price">KSh 2,200</p>
+                        <a href="javascript:void(0)" onclick="addToCart('CFC003', 'Chocolate Fudge Cake', 2200, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="images/Cinnamon_Rolls.jpeg" alt="Cinnamon Rolls">
+                        <h4>Classic Cinnamon Rolls (4 pack)</h4>
+                        <p class="price">KSh 1,000</p>
+                        <a href="javascript:void(0)" onclick="addToCart('CCR004', 'Classic Cinnamon Rolls', 1000, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="images/cookies.jpeg" alt="Gourmet Cookies">
+                        <h4>Gourmet Cookie Box (12 pcs)</h4>
+                        <p class="price">KSh 1,200</p>
+                        <a href="javascript:void(0)" onclick="addToCart('GCB005', 'Gourmet Cookie Box', 1200, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="images/Lemon_Drizzle.jpeg" alt="Lemon Loaf">
+                        <h4>Signature Lemon Drizzle Loaf</h4>
+                        <p class="price">KSh 1,000</p>
+                        <a href="javascript:void(0)" onclick="addToCart('LDL006', 'Lemon Drizzle Loaf', 1000, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="images/Sourdough_Loaf.jpeg" alt="Sourdough">
+                        <h4>Artisan Sourdough Loaf</h4>
+                        <p class="price">KSh 1,000</p>
+                        <a href="javascript:void(0)" onclick="addToCart('ASL003', 'Artisan Sourdough Loaf', 1000, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="images/Chocolate_Croissants.jpeg" alt="Croissants">
+                        <h4>Freshly Baked Croissants (4 pack)</h4>
+                        <p class="price">KSh 950</p>
+                        <a href="javascript:void(0)" onclick="addToCart('FBC007', 'Fresh Croissants', 950, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="images/Quiche.jpeg" alt="Quiche">
+                        <h4>Spinach & Feta Gourmet Quiche</h4>
+                        <p class="price">KSh 2,100</p>
+                        <a href="javascript:void(0)" onclick="addToCart('SFQ008', 'Spinach Quiche', 2100, 1)" class="cta-button" style="padding: 8px 15px; margin: 0;">Quick Add</a>
+                    </div>
+
+                </section>
+            </div>
+        </section>
+
+
+        <section id="pdp" class="container">
+            <div class="pdp-layout">
+                
+                <section class="pdp-image">
+                    <img src="images/vanilla_Bean.jpeg" alt="Vanilla Bean Dream Cake" style="width: 100%; border-radius: 8px;">
+                    </section>
+                
+                <section class="pdp-details">
+                    <h1 style="font-size: 2.5em; margin-bottom: 10px;">The Vanilla Bean Dream</h1>
+                    
+                    <p style="font-size: 1.8em; font-weight: bold; color: var(--color-cta-main);">KSh 4,800</p>
+                    <p class="price-per-kg">**Price per KG: KSh 3,800** (Key Requirement)</p>
+                    
+                    <h3 style="margin-top: 30px;">Detailed Description</h3>
+                    <p>A light, airy vanilla sponge cake layered with a house-made vanilla bean diplomat cream and finished with our signature semi-naked buttercream. Perfect for any celebration.</p>
+                    
+                    <h3>Key Ingredients</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Premium French Vanilla Beans</li>
+                        <li>Organic Free-Range Eggs</li>
+                        <li>100% Real Buttercream</li>
+                    </ul>
+                    
+                    <div style="margin-top: 40px; border-top: 1px solid rgba(92, 64, 51, 0.1); padding-top: 20px;">
+                        <label for="quantity" style="display: block; margin-bottom: 10px; font-weight: bold;">Quantity:</label>
+                        <input type="number" id="quantity" value="1" min="1" style="padding: 10px; width: 80px; border: 1px solid var(--color-primary-text); border-radius: 4px; margin-right: 20px;">
+                        
+                        <button onclick="handlePDPAddToCart()" class="cta-button" style="padding: 15px 40px; font-size: 1.1em; margin: 0;">Add to Cart</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+        
+        <section id="custom" class="container" style="padding-top: 60px;">
+            <h2 style="margin-bottom: 40px; border-bottom: 2px solid var(--color-cta-main); display: inline-block; padding-bottom: 5px;">
+                Custom Cake Builder: Design Your Dream
+            </h2>
+
+            <div class="cake-builder-layout" style="display: flex; gap: 40px;">
+                
+                <div style="flex: 1; text-align: center; background-color: white; padding: 20px; border-radius: 6px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);">
+                    <h3 style="margin-top: 0; color: var(--color-cta-secondary);">Your Creation Preview</h3>
+                    
+                    <div id="cake-preview" style="height: 300px; width: 100%; margin: 20px 0; background-color: #f0f0f0; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center; font-style: italic; color: #888;">
+                        
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h3 style="color: var(--color-cta-main);">
+                            Total Price: <span id="custom-cake-price">KSh 0</span>
+                        </h3>
+                        <p style="font-size: 0.9em; color: #888;">(Price updates dynamically as you choose options)</p>
+                    </div>
+                </div>
+
+                <div style="flex: 1;">
+                    
+                    <div id="step-navigation" style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <span id="step-1" class="step-indicator" style="font-weight: bold; color: var(--color-cta-main);">1. Size & Shape</span>
+                        <span id="step-2" class="step-indicator" style="color: #aaa;">2. Flavor & Fill</span>
+                        <span id="step-3" class="step-indicator" style="color: #aaa;">3. Frosting & Finish</span>
+                        <span id="step-4" class="step-indicator" style="color: #aaa;">4. Decorations</span>
+                        <span id="step-5" class="step-indicator" style="color: #aaa;">5. Review</span>
+                    </div>
+                    <hr>
+
+                    <form id="cake-builder-form">
+                        
+                        <div id="step-content-1" class="step-content">
+                            <h4 style="color: var(--color-cta-secondary);">Step 1: Choose Size & Shape</h4>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="radio" name="shape" value="round" checked> Round (Basic)
+                            </label>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="radio" name="shape" value="square"> Square (KSh 500 extra)
+                            </label>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="radio" name="size" value="small" checked> Small (1 KG)
+                            </label>
+                            <label style="display: block;">
+                                <input type="radio" name="size" value="medium"> Medium (2 KG - KSh 4,000 extra)
+                            </label>
+                        </div>
+                        
+                        <div id="step-content-2" class="step-content" style="display: none;">
+                            <h4 style="color: var(--color-cta-secondary);">Step 2: Select Cake Flavor & Filling</h4>
+                            <label for="flavor" style="display: block; margin-bottom: 5px; font-weight: bold;">Flavor</label>
+                            <select id="flavor" name="flavor" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;">
+                                <option value="vanilla">Vanilla Bean (KSh 4,500 Base)</option>
+                                <option value="chocolate">Rich Chocolate</option>
+                                <option value="redvelvet">Red Velvet</option>
+                            </select>
+                            
+                            <label for="filling" style="display: block; margin-bottom: 5px; font-weight: bold;">Filling</label>
+                            <select id="filling" name="filling" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                                <option value="buttercream">Classic Buttercream</option>
+                                <option value="ganache">Chocolate Ganache (KSh 800 extra)</option>
+                            </select>
+                        </div>
+
+                        <div id="step-content-3" class="step-content" style="display: none;">
+                            <h4 style="color: var(--color-cta-secondary);">Step 3: Frosting Type & Color</h4>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="radio" name="frosting" value="naked" checked> Semi-Naked Finish
+                            </label>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="radio" name="frosting" value="full"> Full Coverage
+                            </label>
+                            <label for="color" style="display: block; margin-bottom: 5px; font-weight: bold;">Main Color</label>
+                            <input type="color" id="color" name="color" value="#FFFFFF" style="height: 30px; width: 100px;">
+                        </div>
+
+                        <div id="step-content-4" class="step-content" style="display: none;">
+                            <h4 style="color: var(--color-cta-secondary);">Step 4: Custom Decorations</h4>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="checkbox" name="decor_flowers" value="500"> Fresh Flowers (KSh 500)
+                            </label>
+                            <label style="display: block; margin-bottom: 15px;">
+                                <input type="checkbox" name="decor_sprinkles" value="300"> Gold Sprinkles (KSh 300)
+                            </label>
+                            <label for="message" style="display: block; margin-bottom: 5px; font-weight: bold;">Custom Message (Max 20 chars)</label>
+                            <input type="text" id="message" name="message" maxlength="20" style="width: 95%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+
+                        <div id="step-content-5" class="step-content" style="display: none;">
+                            <h4 style="color: var(--color-cta-secondary);">Step 5: Review & Order</h4>
+                            <div id="review-summary" style="background-color: #fff8f0; padding: 20px; border-radius: 4px; border: 1px solid var(--color-background);">
+                                <p><strong>Shape:</strong> <span id="summary-shape">Round</span></p>
+                                <p><strong>Size:</strong> <span id="summary-size">Small (1 KG)</span></p>
+                                <p><strong>Flavor:</strong> <span id="summary-flavor">Vanilla Bean</span></p>
+                                <p><strong>Message:</strong> <span id="summary-message">N/A</span></p>
+                            </div>
+                            <p style="margin-top: 20px;">**Confirm all details are correct before adding to cart.**</p>
+                        </div>
+
+                        <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                            <button type="button" id="prev-step" class="cta-secondary cta-button" style="margin: 0;" disabled>
+                                < Back
+                            </button>
+                            <button type="button" id="next-step" class="cta-button" style="margin: 0;">
+                                Next >
+                            </button>
+                            <button type="button" id="add-custom-to-cart" class="cta-button" style="margin: 0; display: none;">
+                                Add Custom Cake to Cart
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="container" style="padding-top: 60px;">
+
+            <div id="cart-view">
+                <h2 style="margin-bottom: 40px; border-bottom: 2px solid var(--color-cta-main); display: inline-block; padding-bottom: 5px;">
+                    Your Shopping Cart
+                </h2>
+
+                <div class="cart-layout" style="display: flex; gap: 40px;">
+                    
+                    <div style="flex: 2;">
+                        <div id="cart-items-list" style="border: 1px solid rgba(92, 64, 51, 0.1); border-radius: 6px; padding: 20px; background-color: white;">
+                            <p id="cart-empty-state" style="text-align: center; color: #888; margin-top: 20px;">Your cart is empty. Time to get baking!</p>
+                        </div>
+
+                        <div style="margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 4px; background-color: #f7f7f7;">
+                            <label for="coupon" style="font-weight: bold; display: block; margin-bottom: 10px;">Apply Coupon Code</label>
+                            <input type="text" id="coupon" placeholder="Enter code here" style="padding: 10px; border: 1px solid #ccc; width: 70%; border-radius: 4px;">
+                            <button class="cta-button cta-secondary" style="padding: 10px 15px; margin: 0 0 0 10px;">Apply</button>
+                        </div>
+                    </div>
+
+                    <div id="order-summary" style="flex: 1; padding: 20px; border: 1px solid var(--color-cta-main); border-radius: 6px; background-color: #fff8f0;">
+                        <h3 style="margin-top: 0;">Order Summary</h3>
+                        <div style="font-size: 1.1em;">
+                            <p style="display: flex; justify-content: space-between;">Subtotal: <span id="summary-subtotal">KSh 0</span></p>
+                            <p style="display: flex; justify-content: space-between;">Discount: <span id="summary-discount">- KSh 0</span></p>
+                            <p style="display: flex; justify-content: space-between; border-top: 1px solid #ccc; padding-top: 10px; font-weight: bold;">
+                                Total: <span id="summary-total" style="color: var(--color-cta-main);">KSh 0</span>
+                            </p>
+                        </div>
+
+                        <button class="cta-button" style="width: 100%; margin-top: 20px;" onclick="startCheckout()">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="checkout-view" style="display: none;">
+                <h2 style="margin-bottom: 40px;">Checkout: Step 1 of 3 (Delivery Details)</h2>
+
+                <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid rgba(92, 64, 51, 0.1); border-radius: 6px;">
+                    <form id="delivery-form">
+                        <label for="full-name" style="display: block; margin-bottom: 5px; font-weight: bold;">Full Name</label>
+                        <input type="text" id="full-name" required style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+
+                        <label for="phone" style="display: block; margin-bottom: 5px; font-weight: bold;">Phone (For Delivery)</label>
+                        <input type="tel" id="phone" required placeholder="e.g., 07XXXXXXXX" style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                        
+                        <label for="address" style="display: block; margin-bottom: 5px; font-weight: bold;">Delivery Address / Landmark</label>
+                        <textarea id="address" required style="width: 95%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+
+                        <button type="button" class="cta-button" style="width: 100%; margin: 0;" onclick="goToPaymentStep()">
+                            Continue to Payment >
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sweetbites Bakery. All Rights Reserved. | <a href="#" style="color: var(--color-background);">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // === FUNCTIONS CALLED DIRECTLY BY ONCLICK (Must be global and load first) ===
+        
+        // 4. Function to add a product to the cart (called by Quick Add buttons)
+        function addToCart(productId, name, price, quantity = 1) {
+            let cart = getCart();
+            
+            // Check if the item already exists in the cart (simple product)
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ id: productId, name: name, price: price, quantity: quantity });
+            }
+            
+            saveCart(cart);
+            alert(`${quantity}x ${name} added to cart! Total items: ${cart.reduce((sum, item) => sum + item.quantity, 0)}`);
+        }
+        
+        // 5. Function called on the Product Detail Page (PDP)
+        function handlePDPAddToCart() {
+            const quantityInput = document.getElementById('quantity');
+            const quantity = parseInt(quantityInput.value);
+            
+             // Check for valid quantity
+            if (isNaN(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+
+            // Simulates gathering data for "The Vanilla Bean Dream"
+            const productId = 'VBD001'; 
+            const productName = 'The Vanilla Bean Dream';
+            const productPrice = 4800; // KSh 4,800
+
+            addToCart(productId, productName, productPrice, quantity);
+        }
+
+        function startCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items before checking out.");
+                return;
+            }
+            
+            // Hide cart view and show checkout view
+            document.getElementById('cart-view').style.display = 'none';
+            document.getElementById('checkout-view').style.display = 'block';
+            window.scrollTo(0, 0); // Scroll to top for new form
+        }
+
+        function goToPaymentStep() {
+            // Basic validation
+            const fullName = document.getElementById('full-name').value;
+            if (!fullName) {
+                alert("Please fill in your Full Name before continuing.");
+                return;
+            }
+            
+            // 1. Log the simulated action
+            alert("Delivery details saved! Now proceeding to Payment (Simulated transition).");
+            
+            // 2. Simulate final order confirmation and email send
+            if (confirm("Simulate order placement? This will open your mail client with the order details.")) {
+                sendConfirmationEmail();
+            }
+
+            // Developer Note: Implement Payment Step UI here (M-Pesa, Card options).
+        }
+        
+        // --- CORE E-COMMERCE LOGIC (Pure Frontend Simulation using Local Storage) ---
+        
+        // 1. Initialize or load the cart from Local Storage
+        function getCart() {
+            const cart = localStorage.getItem('sweetbitesCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        // 2. Save the cart to Local Storage
+        function saveCart(cart) {
+            localStorage.setItem('sweetbitesCart', JSON.stringify(cart));
+            updateCartDisplay();
+            // Optional: Re-render cart items if on cart page
+            if (window.location.hash === '#cart' && document.getElementById('cart-view').style.display !== 'none') {
+                renderCartItems();
+            }
+        }
+
+        // 3. Update the cart counter in the header (🛒 (N))
+        function updateCartDisplay() {
+            const cart = getCart();
+            // Calculate total count of items (not unique line items)
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartLink = document.getElementById('cart-link');
+            
+            if (cartLink) {
+                cartLink.innerHTML = `🛒 (${totalItems})`;
+            }
+        }
+        
+        // --- SHOPPING CART & SUMMARY LOGIC ---
+        
+        // Function to display items in the cart UI
+        function renderCartItems() {
+            const cart = getCart();
+            const cartList = document.getElementById('cart-items-list');
+            const emptyState = document.getElementById('cart-empty-state');
+            const summaryDiv = document.getElementById('order-summary');
+            let subtotal = 0;
+
+            // Clear the current list contents
+            cartList.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyState.style.display = 'block';
+                summaryDiv.style.opacity = 0.5; // Dim summary if cart is empty
+                updateOrderSummary(0, 0); 
+                return;
+            }
+            emptyState.style.display = 'none';
+            summaryDiv.style.opacity = 1;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                // Create the HTML structure for one cart item
+                const itemHtml = `
+                    <div class="cart-item" data-id="${item.id}" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee;">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <img src="[Image: Small Item Icon]" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                            <div>
+                                <p style="font-weight: bold; margin: 0; color: var(--color-cta-secondary);">${item.name}</p>
+                                <div style="margin: 5px 0 0 0; font-size: 0.9em;">
+                                    Quantity: 
+                                    <input type="number" value="${item.quantity}" min="1" 
+                                        onchange="updateCartQuantity('${item.id}', this.value)" 
+                                        style="width: 40px; padding: 3px; border: 1px solid #ccc; border-radius: 3px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-weight: bold; margin: 0;">KSh ${itemTotal.toLocaleString('en-KE')}</p>
+                            <button onclick="removeFromCart('${item.id}')" style="background: none; border: none; color: red; font-size: 0.8em; cursor: pointer;">Remove</button>
+                        </div>
+                    </div>
+                `;
+                cartList.innerHTML += itemHtml;
+            });
+
+            // Update Summary
+            updateOrderSummary(subtotal, 0); // Assuming zero discount for now
+        }
+
+        // Function to remove item from cart
+        function removeFromCart(productId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== productId);
+            saveCart(cart);
+            renderCartItems(); // Re-render the cart UI
+        }
+
+        // Function to update item quantity
+        function updateCartQuantity(productId, newQuantity) {
+            const quantity = parseInt(newQuantity);
+            if (isNaN(quantity) || quantity < 1) return removeFromCart(productId);
+
+            let cart = getCart();
+            const item = cart.find(i => i.id === productId);
+
+            if (item) {
+                item.quantity = quantity;
+                saveCart(cart);
+                renderCartItems(); // Re-render the cart UI
+            }
+        }
+
+        // Function to update Subtotal/Total display
+        function updateOrderSummary(subtotal, discount) {
+            const total = subtotal - discount;
+            document.getElementById('summary-subtotal').textContent = `KSh ${subtotal.toLocaleString('en-KE')}`;
+            document.getElementById('summary-discount').textContent = `- KSh ${discount.toLocaleString('en-KE')}`;
+            document.getElementById('summary-total').textContent = `KSh ${total.toLocaleString('en-KE')}`;
+        }
+        
+        // Function to SIMULATE sending an order confirmation email
+        function sendConfirmationEmail() {
+            const customerName = document.getElementById('full-name').value || 'Customer';
+            const emailSubject = encodeURIComponent("Sweetbites Order Confirmation - Thank You!");
+            
+            // Gather simulated order details (you can make this more detailed)
+            const orderDetails = `Dear ${customerName},%0A%0AThank you for your Sweetbites order!%0A%0AOrder Summary:%0A- Subtotal: ${document.getElementById('summary-subtotal').textContent}%0A- Delivery: (Simulated KSh 500)%0A- Total: ${document.getElementById('summary-total').textContent}%0A%0AWe will contact you shortly to confirm the delivery details.%0A%0AThe Sweetbites Team`;
+
+            // Opens the default email client
+            window.location.href = `mailto:?subject=${emailSubject}&body=${orderDetails}`;
+        }
+
+
+        // ==============================================
+        // CUSTOM CAKE BUILDER FUNCTIONALITY
+        // ==============================================
+        
+        // Base price for a Small (1 KG) Vanilla Bean Cake (KSh)
+        const BASE_PRICE = 4500; 
+
+        // Dynamic pricing rules (KSh cost of options)
+        const PRICE_RULES = {
+            shape: { round: 0, square: 500 },
+            size: { small: 0, medium: 4000 }, // KSh 4000 extra for 2KG
+            filling: { buttercream: 0, ganache: 800 },
+            decor: { decor_flowers: 500, decor_sprinkles: 300 }
+        };
+
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        // DOM Elements - These are only defined once the DOM is ready
+        let form;
+        let nextButton;
+        let prevButton;
+        let customPriceDisplay;
+        let addCustomToCartButton;
+
+        // --- Price Calculation Function ---
+        function calculatePrice() {
+            let price = BASE_PRICE;
+            // Ensure form is available before trying to get data
+            if (!form) return; 
+            
+            const formData = new FormData(form);
+            
+            // 1. Calculate Shape and Size
+            const selectedShape = formData.get('shape');
+            const selectedSize = formData.get('size');
+
+            if (selectedShape && PRICE_RULES.shape[selectedShape]) {
+                price += PRICE_RULES.shape[selectedShape];
+            }
+            if (selectedSize && PRICE_RULES.size[selectedSize]) {
+                price += PRICE_RULES.size[selectedSize];
+            }
+
+            // 2. Calculate Filling Cost
+            const selectedFilling = document.getElementById('filling').value;
+            if (selectedFilling && PRICE_RULES.filling[selectedFilling]) {
+                price += PRICE_RULES.filling[selectedFilling];
+            }
+            
+            // 3. Calculate Decoration Costs (Checkboxes)
+            if (formData.get('decor_flowers') === '500') { // Check if checkbox is checked
+                price += PRICE_RULES.decor.decor_flowers;
+            }
+            if (formData.get('decor_sprinkles') === '300') { // Check if checkbox is checked
+                price += PRICE_RULES.decor.decor_sprinkles;
+            }
+            
+
+            // Update Price Display
+            if (customPriceDisplay) {
+                customPriceDisplay.textContent = `KSh ${price.toLocaleString('en-KE')}`;
+            }
+            return price;
+        }
+
+        // --- Step Navigation and Display Function ---
+        function updateStepDisplay() {
+            // Run price calculation first
+            calculatePrice();
+            
+            // Hide all step content
+            document.querySelectorAll('.step-content').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // Show current step content
+            const currentContent = document.getElementById(`step-content-${currentStep}`);
+            if (currentContent) {
+                currentContent.style.display = 'block';
+            }
+
+            // Update navigation indicators
+            document.querySelectorAll('.step-indicator').forEach(el => {
+                const stepNum = parseInt(el.id.split('-')[1]);
+                if (stepNum === currentStep) {
+                    el.style.fontWeight = 'bold';
+                    el.style.color = 'var(--color-cta-main)';
+                } else if (stepNum < currentStep) {
+                    el.style.fontWeight = 'normal';
+                    el.style.color = 'var(--color-cta-secondary)';
+                } else {
+                    el.style.fontWeight = 'normal';
+                    el.style.color = '#aaa';
+                }
+            });
+
+            // Handle button visibility and state
+            if (prevButton) prevButton.disabled = currentStep === 1;
+            if (nextButton) nextButton.style.display = currentStep < totalSteps ? 'inline-block' : 'none';
+            if (addCustomToCartButton) addCustomToCartButton.style.display = currentStep === totalSteps ? 'inline-block' : 'none';
+
+            // Update review summary on final step
+            if (currentStep === totalSteps) {
+                updateReviewSummary();
+            }
+        }
+
+        // --- Review Summary Update ---
+        function updateReviewSummary() {
+            if (!form) return;
+            
+            const formData = new FormData(form);
+            const selectedFlavor = document.getElementById('flavor').value;
+            
+            document.getElementById('summary-shape').textContent = formData.get('shape') === 'square' ? 'Square' : 'Round';
+            document.getElementById('summary-size').textContent = formData.get('size') === 'medium' ? 'Medium (2 KG)' : 'Small (1 KG)';
+            document.getElementById('summary-flavor').textContent = selectedFlavor.charAt(0).toUpperCase() + selectedFlavor.slice(1);
+            document.getElementById('summary-message').textContent = document.getElementById('message').value || 'N/A';
+            
+            // Update the final price one last time
+            calculatePrice();
+        }
+
+        // --- Initialization and Event Listener Setup ---
+        function setupEventListeners() {
+            // Check if DOM elements are available
+            if (!form || !nextButton || !prevButton || !addCustomToCartButton) {
+                console.error("Custom Cake Builder elements not found. Initialization failed.");
+                return;
+            }
+            
+            // Navigation listeners
+            nextButton.addEventListener('click', () => {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepDisplay(); 
+                }
+            });
+
+            prevButton.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateStepDisplay(); 
+                }
+            });
+
+            // Input listeners for real-time price update
+            form.addEventListener('change', calculatePrice);
+            form.addEventListener('keyup', calculatePrice);
+
+
+            // Add Custom Cake to Cart Listener
+            addCustomToCartButton.addEventListener('click', () => {
+                const finalPrice = calculatePrice();
+                const formData = new FormData(form);
+                
+                const productDetails = {
+                    id: `CUSTOM-${Date.now()}`,
+                    name: `Custom Cake (${formData.get('flavor')} / ${formData.get('size')})`,
+                    price: finalPrice,
+                    quantity: 1,
+                    options: Object.fromEntries(formData) 
+                };
+                
+                // Call the global addToCart function
+                addToCart(productDetails.id, productDetails.name, productDetails.price, 1);
+                
+                // Reset the builder after adding to cart
+                currentStep = 1;
+                form.reset();
+                updateStepDisplay();
+                calculatePrice();
+            });
+        }
+        
+        // ==============================================
+        // INITIALIZATION LOGIC
+        // ==============================================
+        
+        function initializeAll() {
+            // 1. Define DOM elements now that the document is ready
+            form = document.getElementById('cake-builder-form');
+            nextButton = document.getElementById('next-step');
+            prevButton = document.getElementById('prev-step');
+            customPriceDisplay = document.getElementById('custom-cake-price');
+            addCustomToCartButton = document.getElementById('add-custom-to-cart');
+            
+            // 2. Setup all Event Listeners
+            setupEventListeners();
+            
+            // 3. Core Cart Initialization
+            updateCartDisplay();
+            
+            // 4. Custom Cake Builder Initialization
+            updateStepDisplay();
+            
+            // 5. Cart Page Initialization (if user loads directly to #cart)
+            if (window.location.hash === '#cart') {
+                renderCartItems();
+            }
+        }
+
+        // Event listener for hash change (for navigation between #home, #menu, #cart, etc.)
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#cart' && document.getElementById('cart-view').style.display !== 'none') {
+                 renderCartItems();
+            }
+        });
+        
+        // Run initialization ONLY when the DOM (HTML structure) is fully loaded.
+        document.addEventListener('DOMContentLoaded', initializeAll);
+    </script>
+</body>
+</html>
