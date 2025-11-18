@@ -129,12 +129,18 @@
             background-color: #0056b3;
         }
         
-        /* NEW: Utility Links Styling */
+        /* Utility Links Styling */
         .utility-links {
             display: flex;
-            justify-content: space-between;
+            /* Changed to space-between for Login form, and flex-end for Sign Up form */
+            justify-content: space-between; 
             margin-bottom: 15px;
             font-size: 14px;
+        }
+        
+        /* Adjusted specifically for the sign-up form's link alignment */
+        #signup-form .utility-links {
+             justify-content: flex-end; 
         }
         
         .utility-links a {
@@ -146,7 +152,7 @@
             text-decoration: underline;
         }
 
-        /* NEW: Go Home Link Styling */
+        /* Go Home Link Styling */
         .home-link-footer {
             display: block;
             margin-top: 30px;
@@ -185,7 +191,8 @@
                 </div>
                 
                 <div class="utility-links">
-                    <a href="#">Forgot Password?</a>
+                    <a href="#">Forgot Password?</a> 
+                    <a href="#" onclick="switchForm(signupForm, signupTab); return false;">Don't have an account?</a>
                 </div>
                 
                 <button type="submit" class="submit-btn">Log In</button>
@@ -203,6 +210,10 @@
                 <div class="input-group">
                     <label for="confirm-password">Confirm Password</label>
                     <input type="password" id="confirm-password" required>
+                </div>
+                
+                <div class="utility-links">
+                    <a href="#" onclick="switchForm(loginForm, loginTab); return false;">Already have an account?</a>
                 </div>
                 
                 <button type="submit" class="submit-btn">Sign Up</button>
@@ -223,7 +234,6 @@
 
         // Function to set the container height based on the active form
         function setFormContainerHeight(form) {
-            // Use scrollHeight plus a little padding for better visuals
             formContainer.style.height = `${form.scrollHeight + 5}px`;
         }
 
@@ -233,6 +243,15 @@
             signupForm.classList.remove('active');
             loginTab.classList.remove('active');
             signupTab.classList.remove('active');
+
+            // Set transform for smooth slide effect
+            if (formToShow === loginForm) {
+                signupForm.style.transform = 'translateX(100%)';
+                loginForm.style.transform = 'translateX(0)';
+            } else {
+                loginForm.style.transform = 'translateX(-100%)';
+                signupForm.style.transform = 'translateX(0)';
+            }
 
             // Activate the selected form and tab
             formToShow.classList.add('active');
@@ -244,24 +263,15 @@
 
         // Event listeners for the selector buttons
         loginTab.addEventListener('click', () => {
-            // Set initial transform for a smooth slide effect
-            signupForm.style.transform = 'translateX(100%)';
-            loginForm.style.transform = 'translateX(0)';
-            
             switchForm(loginForm, loginTab);
         });
 
         signupTab.addEventListener('click', () => {
-            // Set initial transform for a smooth slide effect
-            loginForm.style.transform = 'translateX(-100%)';
-            signupForm.style.transform = 'translateX(0)';
-
             switchForm(signupForm, signupTab);
         });
 
         // Set initial height on load
         window.addEventListener('load', () => {
-            // Determine which form is initially active (login-form in this case)
             setFormContainerHeight(document.querySelector('.form.active'));
         });
     </script>
