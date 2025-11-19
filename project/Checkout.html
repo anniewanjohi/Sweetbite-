@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sweetbites Bakery</title>
+    
+    <style>
+        /* CSS from previous steps */
+        :root {
+            --color-background: #FAF0E6; 
+            --color-primary-text: #5C4033; 
+            --color-cta-main: #B8860B; 
+            --color-cta-secondary: #5C4033;
+            --font-serif: 'Georgia', serif; 
+            --font-sans: 'Helvetica Neue', sans-serif; 
+        }
+
+        body { font-family: var(--font-sans); background-color: var(--color-background); color: var(--color-primary-text); margin: 0; line-height: 1.6; }
+        h1, h2, h3 { font-family: var(--font-serif); color: var(--color-cta-secondary); }
+
+        header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(92, 64, 51, 0.1); background-color: var(--color-background); }
+        .logo { font-size: 1.8em; font-weight: bold; color: var(--color-cta-secondary); }
+        nav a { margin-left: 25px; text-decoration: none; color: var(--color-primary-text); }
+        
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; padding: 40px 0; }
+        .checkout-layout { display: flex; gap: 40px; }
+        .details-column { flex: 2; }
+        .summary-column { flex: 1; position: sticky; top: 20px; height: fit-content; }
+
+        .card { background-color: white; border: 1px solid #ddd; border-radius: 8px; padding: 25px; margin-bottom: 20px; }
+
+        input[type="text"], input[type="email"], textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        .order-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+        .order-table th, .order-table td { padding: 10px 0; border-bottom: 1px dashed #eee; text-align: left; }
+        .order-table th { text-align: left; font-weight: bold; color: var(--color-cta-secondary); }
+        .order-table .item-total { text-align: right; font-weight: bold; }
+        
+        .totals-row { display: flex; justify-content: space-between; padding: 8px 0; }
+        .totals-row.grand-total { font-size: 1.3em; font-weight: bold; color: var(--color-cta-main); border-top: 2px solid var(--color-cta-main); margin-top: 15px; padding-top: 15px; }
+
+        .cta-button { width: 100%; padding: 15px; background-color: var(--color-cta-main); color: var(--color-background); border: none; border-radius: 4px; font-weight: bold; cursor: pointer; display: inline-block; transition: background-color 0.3s; font-size: 1.2em; }
+        .cta-button:hover { background-color: #A07508; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Sweetbites</a>
+        <nav>
+            <a href="index.html#menu">Menu</a>
+            <a href="customize.html">Custom Builder</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <h1 style="text-align: center;">Secure Checkout</h1>
+
+        <div class="checkout-layout">
+
+            <div class="details-column">
+                <form id="checkout-form">
+                    
+                    <div class="card">
+                        <h2>1. Contact Information</h2>
+                        <input type="email" id="customer-email" placeholder="Email Address" required>
+                        <input type="text" id="customer-name" placeholder="Full Name" required>
+                        <input type="text" id="customer-phone" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="card">
+                        <h2>2. Fulfillment Details</h2>
+                        <div id="fulfillment-display">
+                            <p>Loading fulfillment method...</p>
+                        </div>
+                        <div id="delivery-address-area" style="display:none; border-top: 1px dashed #ccc; padding-top: 15px; margin-top: 15px;">
+                            <h3>Delivery Address:</h3>
+                            <input type="text" id="delivery-street" placeholder="Street Address" required>
+                            <input type="text" id="delivery-city" placeholder="City/Town" required>
+                            <textarea id="delivery-notes" placeholder="Delivery Instructions (e.g., specific gate, floor, landmark)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>3. Payment (KSh <span id="payment-amount">0</span>)</h2>
+                        <p>We currently accept MPESA (Mobile Money) on delivery or via bank transfer on invoice.</p>
+                        <label>
+                            <input type="checkbox" required> I agree to the terms and conditions.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="cta-button">Place Order</button>
+
+                </form>
+            </div>
+
+            <div class="summary-column">
+                <div class="card">
+                    <h2>Order Summary</h2>
+                    <div id="cart-items-summary">
+                        <p>Your cart is empty.</p>
+                    </div>
+
+                    <div id="price-totals">
+                        <div class="totals-row">
+                            <span>Subtotal (Items):</span>
+                            <span id="subtotal">KSh 0</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Fulfillment Fee:</span>
+                            <span id="fulfillment-fee">KSh 0</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Sales Tax (0%):</span>
+                            <span id="tax-amount">KSh 0</span>
+                        </div>
+                        <div class="totals-row grand-total">
+                            <span>TOTAL DUE:</span>
+                            <span id="grand-total">KSh 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- CORE CART UTILITIES (Must match other files) ---
+        const TAX_RATE = 0; 
+
+        function getCart() {
+            const cart = localStorage.getItem('sweetbitesCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function clearCart() {
+            localStorage.removeItem('sweetbitesCart');
+            localStorage.removeItem('sweetbitesFulfillment'); // Clear delivery data too
+            renderCheckoutSummary();
+        }
+
+        // --- CHECKOUT RENDERING LOGIC ---
+        function renderCheckoutSummary() {
+            const cart = getCart();
+            const summaryDiv = document.getElementById('cart-items-summary');
+            
+            if (cart.length === 0) {
+                summaryDiv.innerHTML = '<p style="text-align: center; color: red;">Your cart is empty. <a href="index.html">Start Shopping!</a></p>';
+                document.getElementById('price-totals').style.display = 'none';
+                document.getElementById('payment-amount').textContent = '0';
+                return;
+            }
+
+            document.getElementById('price-totals').style.display = 'block';
+
+            let tableHTML = `<table class="order-table"><thead><tr><th>Item</th><th>Qty</th><th class="item-total">Price</th></tr></thead><tbody>`;
+            let subtotal = 0; // Total price of all items *including* the delivery fee for custom cakes
+
+            // 1. Calculate the raw total
+            cart.forEach(item => {
+                const itemPrice = item.price * item.quantity;
+                subtotal += itemPrice;
+                
+                tableHTML += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.quantity}</td>
+                        <td class="item-total">KSh ${itemPrice.toLocaleString('en-KE')}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table>`;
+            summaryDiv.innerHTML = tableHTML;
+            
+            // 2. Separate Delivery Fee using stored metadata
+            const fulfillmentData = JSON.parse(localStorage.getItem('sweetbitesFulfillment') || '{}');
+            const fulfillmentType = fulfillmentData.type || 'pickup';
+            const fulfillmentZonePrice = fulfillmentData.price || 0; // This is the delivery cost (250 or 500)
+
+            let deliveryFee = 0;
+            
+            // We assume the delivery fee is ONLY included in the price of a CUSTOM-CAKE item.
+            // If the last order placed was a custom delivery, we use the stored fulfillmentZonePrice.
+            // If it were a real system, you'd iterate through cart items and check metadata for delivery fees.
+            if (fulfillmentType === 'delivery') {
+                deliveryFee = fulfillmentZonePrice;
+            }
+            
+            // 3. Final Calculation
+            let itemsOnlySubtotal = subtotal - deliveryFee; // Back out the fee to show as separate line
+            let taxAmount = itemsOnlySubtotal * TAX_RATE;
+            let grandTotal = itemsOnlySubtotal + deliveryFee + taxAmount;
+            
+            // Update the display fields
+            document.getElementById('subtotal').textContent = `KSh ${itemsOnlySubtotal.toLocaleString('en-KE')}`;
+            document.getElementById('fulfillment-fee').textContent = `KSh ${deliveryFee.toLocaleString('en-KE')}`;
+            document.getElementById('tax-amount').textContent = `KSh ${taxAmount.toLocaleString('en-KE')}`;
+            document.getElementById('grand-total').textContent = `KSh ${grandTotal.toLocaleString('en-KE')}`;
+            document.getElementById('payment-amount').textContent = grandTotal.toLocaleString('en-KE');
+
+            // 4. Fulfillment Display & Address Requirement
+            const fulfillmentDisplayDiv = document.getElementById('fulfillment-display');
+            const addressArea = document.getElementById('delivery-address-area');
+            
+            if (fulfillmentType === 'delivery') {
+                fulfillmentDisplayDiv.innerHTML = `
+                    <p style="font-weight: bold; color: green;">Method: Home Delivery</p>
+                    <p>Fee: KSh ${deliveryFee.toLocaleString('en-KE')} (Zone: ${fulfillmentData.zoneName || 'N/A'})</p>
+                `;
+                addressArea.style.display = 'block';
+                document.getElementById('delivery-street').required = true;
+                document.getElementById('delivery-city').required = true;
+            } else {
+                fulfillmentDisplayDiv.innerHTML = `
+                    <p style="font-weight: bold; color: blue;">Method: In-Store Pickup</p>
+                    <p>Ready in 48 hours at our main location.</p>
+                `;
+                addressArea.style.display = 'none';
+                document.getElementById('delivery-street').required = false;
+                document.getElementById('delivery-city').required = false;
+            }
+        }
+
+        // --- FORM SUBMISSION ---
+        document.getElementById('checkout-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            if (getCart().length === 0) {
+                alert("Your cart is empty. Please add items before checking out.");
+                return;
+            }
+
+            const grandTotal = document.getElementById('grand-total').textContent;
+            
+            // In a real application, you would collect all data here (finalOrder) 
+            // and send it to your server.
+            
+            alert(`Order Placed Successfully! Total: ${grandTotal}. \nThank you for your order!`);
+            
+            // Clear the cart after successful order
+            clearCart();
+            window.location.href = "index.html"; // Redirect back to home
+        });
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckoutSummary();
+        });
+
+    </script>
+
+</body>
+</html>

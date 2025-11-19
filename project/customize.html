@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Custom Cake | Sweetbites Bakery</title>
+    
+    <style>
+        /* CSS from previous steps */
+        :root {
+            --color-background: #FAF0E6;
+            --color-primary-text: #5C4033;
+            --color-cta-main: #B8860B;
+            --color-cta-secondary: #5C4033;
+            --font-serif: 'Georgia', serif; 
+            --font-sans: 'Helvetica Neue', sans-serif; 
+        }
+
+        body { font-family: var(--font-sans); background-color: var(--color-background); color: var(--color-primary-text); margin: 0; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--color-cta-secondary); }
+
+        header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(92, 64, 51, 0.1); background-color: var(--color-background); }
+        .logo { font-size: 1.8em; font-weight: bold; color: var(--color-cta-secondary); }
+        nav a { margin-left: 25px; text-decoration: none; color: var(--color-primary-text); }
+        
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 40px 0; }
+        .cta-button { padding: 10px 20px; background-color: var(--color-cta-main); color: var(--color-background); text-decoration: none; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; display: inline-block; transition: background-color 0.3s; }
+        .cta-button:hover { background-color: #A07508; }
+        .cta-secondary { background-color: var(--color-cta-secondary); }
+        .cta-secondary:hover { background-color: #4A332A; }
+
+        .builder-layout { display: flex; gap: 40px; }
+        .builder-form-area { flex: 2; }
+        .builder-preview-area { flex: 1; position: sticky; top: 100px; height: fit-content; }
+        
+        .step-nav { display: flex; justify-content: space-around; margin-bottom: 30px; }
+        .step-indicator { padding: 10px 20px; border-radius: 20px; background-color: #e0e0e0; color: #777; font-weight: bold; cursor: pointer; }
+        .step-indicator.active { background-color: var(--color-cta-main); color: white; }
+
+        .form-step { border: 1px solid rgba(92, 64, 51, 0.1); padding: 30px; margin-bottom: 20px; border-radius: 8px; background-color: white; }
+
+        .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 15px; }
+        .option-item { text-align: center; padding: 15px; border: 2px solid transparent; border-radius: 6px; cursor: pointer; transition: border-color 0.2s; }
+        .option-item input[type="radio"], .option-item input[type="checkbox"] { display: none; }
+        .option-item input:checked + label { border: 3px solid var(--color-cta-main); background-color: #fffaf0; }
+        .option-item label { display: block; border: 2px solid #ccc; border-radius: 6px; padding: 10px; cursor: pointer; height: 100%; box-sizing: border-box; }
+        .price-modifier { font-size: 0.9em; color: #888; }
+
+        .preview-box { background-color: white; border: 2px solid var(--color-cta-main); border-radius: 8px; padding: 20px; text-align: center; }
+        #cake-visualization { width: 100%; height: 300px; border-radius: 6px; margin-bottom: 15px; border: 1px solid #ccc; background-color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold; color: #333; transition: all 0.3s ease-in-out; }
+
+        .summary-line { display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dotted #eee; }
+        .summary-total { font-size: 1.5em; font-weight: bold; color: var(--color-cta-secondary); margin-top: 15px; padding-top: 10px; border-top: 2px solid var(--color-cta-main); }
+        .step-actions { display: flex; justify-content: space-between; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Sweetbites</a>
+        <nav>
+            <a href="index.html#menu">Menu</a>
+            <a href="checkout.html" id="cart-link">🛒 (0)</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <h1 style="text-align: center;">Build Your Custom Cake</h1>
+        <p style="text-align: center; color: #888;">Follow the 5 steps below to create your perfect celebration cake.</p>
+
+        <div class="builder-layout">
+
+            <div class="builder-form-area">
+                
+                <div class="step-nav" id="step-navigation">
+                    <div class="step-indicator active" data-step="1">1. Size</div>
+                    <div class="step-indicator" data-step="2">2. Shape/Flavor</div>
+                    <div class="step-indicator" data-step="3">3. Frosting/Filling</div>
+                    <div class="step-indicator" data-step="4">4. Decoration</div>
+                    <div class="step-indicator" data-step="5">5. Review</div>
+                </div>
+
+                <form id="cake-builder-form">
+
+                    <section class="form-step" data-step="1">
+                        <h2>Step 1: Choose Size</h2>
+                        <div class="option-grid">
+                            <div class="option-item">
+                                <input type="radio" id="size-small" name="size" value="small" data-price="0" checked>
+                                <label for="size-small">
+                                    
+                                    <strong>Small (1.5KG)</strong>
+                                    <p>Serves 8-10 people</p>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="size-medium" name="size" value="medium" data-price="4000">
+                                <label for="size-medium">
+                                    
+
+[Image of Medium Cake]
+
+                                    <strong>Medium (3KG)</strong>
+                                    <p>Serves 18-20 people <span class="price-modifier">(+KSh 4,000)</span></p>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="size-large" name="size" value="large" data-price="8000">
+                                <label for="size-large">
+                                    
+                                    <strong>Large (5KG)</strong>
+                                    <p>Serves 30-40 people <span class="price-modifier">(+KSh 8,000)</span></p>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-step" data-step="2" style="display:none;">
+                        <h2>Step 2: Shape & Base Flavor</h2>
+                        
+                        <h3>Shape</h3>
+                        <div class="option-grid">
+                            <div class="option-item">
+                                <input type="radio" id="shape-round" name="shape" value="round" data-price="0" checked>
+                                <label for="shape-round">
+                                    
+                                    <strong>Classic Round</strong>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="shape-square" name="shape" value="square" data-price="0">
+                                <label for="shape-square">
+                                    
+                                    <strong>Elegant Square</strong>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="shape-heart" name="shape" value="heart" data-price="0">
+                                <label for="shape-heart">
+                                    
+
+[Image of Heart Shaped Cake]
+
+                                    <strong>Romantic Heart</strong>
+                                </label>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px;">Base Cake Flavor</h3>
+                        <select name="flavor" id="flavor" style="width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="vanilla">Vanilla Bean Dream</option>
+                            <option value="chocolate">Rich Chocolate Fudge</option>
+                            <option value="red_velvet">Classic Red Velvet</option>
+                            <option value="lemon">Zesty Lemon (+KSh 500)</option>
+                        </select>
+                    </section>
+                    
+                    <section class="form-step" data-step="3" style="display:none;">
+                        <h2>Step 3: Frosting & Filling</h2>
+                        
+                        <h3>Outer Frosting / Color</h3>
+                        <select name="frosting" id="frosting" style="width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 20px;">
+                            <option value="white">Vanilla Buttercream (White)</option>
+                            <option value="pink">Strawberry Buttercream (Pink)</option>
+                            <option value="blue">Blue Ombre Buttercream (Blue)</option>
+                            <option value="semi_naked">Semi-Naked Finish (-KSh 500)</option>
+                        </select>
+
+                        <h3>Inner Filling</h3>
+                        <select name="filling" id="filling" style="width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="buttercream">Standard Buttercream</option>
+                            <option value="ganache">Chocolate Ganache (+KSh 800)</option>
+                            <option value="cream_cheese">Cream Cheese Frosting (+KSh 600)</option>
+                        </select>
+                    </section>
+
+                    <section class="form-step" data-step="4" style="display:none;">
+                        <h2>Step 4: Customization & Message</h2>
+
+                        <h3>Decorations</h3>
+                        <div class="option-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="option-item">
+                                <input type="checkbox" id="decor-flowers" name="decor_flowers" value="500" data-price="500">
+                                <label for="decor-flowers" style="text-align: left; display: flex; align-items: center; border: 1px solid #ccc; padding: 10px;">
+                                    Fresh Seasonal Flowers <span class="price-modifier" style="margin-left: auto;">(+KSh 500)</span>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="decor-sprinkles" name="decor_sprinkles" value="300" data-price="300">
+                                <label for="decor-sprinkles" style="text-align: left; display: flex; align-items: center; border: 1px solid #ccc; padding: 10px;">
+                                    Gold/Silver Sprinkles <span class="price-modifier" style="margin-left: auto;">(+KSh 300)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px;">Personal Message (Included)</h3>
+                        <input type="text" name="message" id="message" maxlength="30" placeholder="e.g., Happy Birthday John! (Max 30 characters)" style="width: 95%; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;">
+
+                        <h3 style="margin-top: 30px;">Upload Reference Image (Optional)</h3>
+                        <label for="reference-image" style="display: block; margin-bottom: 5px; font-weight: bold; color: var(--color-cta-secondary);">
+                            Select an image for our decorators (Logos, sketches, etc.)
+                        </label>
+                        <input type="file" name="reference-image" id="reference-image" accept="image/*" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;">
+
+                    </section>
+
+                    <section class="form-step" data-step="5" style="display:none;">
+                        <h2>Step 5: Review & Confirm</h2>
+                        
+                        <div id="review-summary">
+                            <p>Loading summary...</p>
+                        </div>
+                        
+                        <h3 style="margin-top: 30px;">Choose Fulfillment Option</h3>
+                        <div class="option-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="option-item">
+                                <input type="radio" id="fulfillment-pickup" name="fulfillment_type" value="pickup" data-price="0" checked>
+                                <label for="fulfillment-pickup">
+                                    <strong>In-Store Pickup (Free)</strong>
+                                    <p>Ready in 48 hours.</p>
+                                </label>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="fulfillment-delivery" name="fulfillment_type" value="delivery" data-price="0">
+                                <label for="fulfillment-delivery">
+                                    <strong>Home Delivery (Variable Fee)</strong>
+                                    <p>Select your delivery zone below.</p>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="delivery-zone-selection" style="margin-top: 20px; padding: 15px; border: 1px dashed #ccc; border-radius: 4px; display: none;">
+                            <h4>Select Your Delivery Zone:</h4>
+                            <select name="fulfillment_zone" id="fulfillment-zone" style="width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ccc; border-radius: 4px;">
+                                <option value="none" data-price="0">--- Select Zone ---</option>
+                                <option value="close" data-price="250">Zone 1: Local Area (KSh 250)</option>
+                                <option value="far" data-price="500">Zone 2: Outer Area (KSh 500)</option>
+                            </select>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button type="button" class="cta-button" id="add-custom-to-cart" style="font-size: 1.2em; padding: 15px 40px;">
+                                Add Custom Cake to Cart
+                            </button>
+                        </div>
+                    </section>
+                </form>
+
+                <div class="step-actions">
+                    <button type="button" class="cta-secondary cta-button" id="prev-step" style="display:none;">&lt; Previous Step</button>
+                    <button type="button" class="cta-button" id="next-step">Next Step &gt;</button>
+                </div>
+
+            </div>
+
+            <div class="builder-preview-area">
+                <div class="preview-box">
+                    <h2>Live Preview & Price</h2>
+                    
+                    <div id="cake-visualization">
+                        [Cake Visualization]
+                    </div>
+
+                    <div id="current-selections">
+                        <div class="summary-line"><span>Size:</span> <span id="summary-size">Small</span></div>
+                        <div class="summary-line"><span>Shape:</span> <span id="summary-shape">Round</span></div>
+                        <div class="summary-line"><span>Flavor:</span> <span id="summary-flavor">Vanilla Bean Dream</span></div>
+                        <div class="summary-line"><span>Frosting:</span> <span id="summary-frosting">White Buttercream</span></div>
+                        <div class="summary-line"><span>Decor:</span> <span id="summary-decor">None</span></div>
+                    </div>
+                    
+                    <div class="summary-total">
+                        Total Price: <span id="custom-cake-price">KSh 4,500</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // === CORE E-COMMERCE / CART FUNCTIONS (Duplicated from index.html) ===
+        function getCart() {
+            const cart = localStorage.getItem('sweetbitesCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('sweetbitesCart', JSON.stringify(cart));
+            updateCartDisplay(); 
+        }
+
+        function updateCartDisplay() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartLink = document.getElementById('cart-link');
+            
+            if (cartLink) {
+                cartLink.innerHTML = `🛒 (${totalItems})`;
+            }
+        }
+
+        function addToCart(productId, name, price, quantity = 1) {
+            let cart = getCart();
+            
+            if (productId.startsWith('CUSTOM-')) {
+                 const newUniqueId = `CUSTOM-${Date.now()}`;
+                 cart.push({ id: newUniqueId, name: name, price: price, quantity: quantity });
+            } else {
+                const existingItemIndex = cart.findIndex(item => item.id === productId);
+                if (existingItemIndex !== -1) {
+                    cart[existingItemIndex].quantity += quantity;
+                } else {
+                     cart.push({ id: productId, name: name, price: price, quantity: quantity });
+                }
+            }
+            
+            saveCart(cart);
+            alert(`${quantity}x ${name} added to cart!`);
+        }
+
+        // === CUSTOM CAKE BUILDER CORE LOGIC ===
+
+        const BASE_PRICE = 4500; 
+        
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        let form;
+        let nextButton;
+        let prevButton;
+        let customPriceDisplay;
+        let addCustomToCartButton;
+        let stepIndicators;
+
+        const PRICE_RULES_FLAVOR = { vanilla: 0, chocolate: 0, red_velvet: 0, lemon: 500 };
+        const PRICE_RULES_FILLING = { buttercream: 0, ganache: 800, cream_cheese: 600 };
+        const PRICE_RULES_FROSTING = { white: 0, pink: 0, blue: 0, semi_naked: -500 };
+        const COLOR_MAP = { white: '#FFFFFF', pink: '#FFC0CB', blue: '#ADD8E6', semi_naked: '#FAF0E6' };
+
+
+        function calculatePrice() {
+            let price = BASE_PRICE;
+            if (!form) return price; 
+            
+            const formData = new FormData(form);
+            
+            // 1. Base Price, Size, Shape, Decor
+            document.querySelectorAll('input[name], select[name]').forEach(input => {
+                if (input.name === 'fulfillment_type' || input.name === 'fulfillment_zone') { return; }
+
+                if (input.type === 'radio' && input.checked) {
+                    price += parseInt(input.getAttribute('data-price') || 0);
+                } else if (input.type === 'checkbox' && input.checked) {
+                    price += parseInt(input.getAttribute('data-price') || 0);
+                }
+            });
+
+            // 2. Flavor, Filling, Frosting rules
+            price += PRICE_RULES_FLAVOR[formData.get('flavor')] || 0;
+            price += PRICE_RULES_FILLING[formData.get('filling')] || 0;
+            price += PRICE_RULES_FROSTING[formData.get('frosting')] || 0;
+            
+            // 3. FULFILLMENT ZONE PRICE
+            const fulfillmentZoneSelect = document.getElementById('fulfillment-zone');
+            const fulfillmentType = formData.get('fulfillment_type');
+            
+            if (fulfillmentType === 'delivery' && fulfillmentZoneSelect) {
+                const selectedOption = fulfillmentZoneSelect.options[fulfillmentZoneSelect.selectedIndex];
+                price += parseInt(selectedOption.getAttribute('data-price') || 0);
+            }
+
+            if (customPriceDisplay) {
+                customPriceDisplay.textContent = `KSh ${price.toLocaleString('en-KE')}`;
+            }
+            return price;
+        }
+
+        function handleFulfillmentChange() {
+            const deliveryRadio = document.getElementById('fulfillment-delivery');
+            const zoneDiv = document.getElementById('delivery-zone-selection');
+            const zoneSelect = document.getElementById('fulfillment-zone');
+            
+            if (deliveryRadio && zoneDiv && zoneSelect) {
+                if (deliveryRadio.checked) {
+                    zoneDiv.style.display = 'block';
+                } else {
+                    zoneDiv.style.display = 'none';
+                    zoneSelect.value = 'none'; // Reset price when switching to pickup
+                }
+            }
+            calculatePrice();
+            updatePreview(); 
+        }
+
+        function updatePreview() {
+            const formData = new FormData(form);
+            const size = formData.get('size') || 'small';
+            const shape = formData.get('shape') || 'round';
+            const flavor = formData.get('flavor') || 'vanilla';
+            const frosting = formData.get('frosting') || 'white';
+            const decorFlowers = formData.get('decor_flowers') === '500';
+            const decorSprinkles = formData.get('decor_sprinkles') === '300';
+            const message = formData.get('message');
+            
+            // Update Summary Text
+            document.getElementById('summary-size').textContent = size.charAt(0).toUpperCase() + size.slice(1);
+            document.getElementById('summary-shape').textContent = shape.charAt(0).toUpperCase() + shape.slice(1);
+            document.getElementById('summary-flavor').textContent = flavor.replace('_', ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            document.getElementById('summary-frosting').textContent = frosting.replace('_', ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            
+            let decorText = [];
+            if (decorFlowers) decorText.push("Flowers");
+            if (decorSprinkles) decorText.push("Sprinkles");
+            document.getElementById('summary-decor').textContent = decorText.length > 0 ? decorText.join(', ') : "None";
+
+            // Visualization Update
+            const visualizationDiv = document.getElementById('cake-visualization');
+            if (visualizationDiv) {
+                visualizationDiv.style.backgroundColor = COLOR_MAP[frosting] || '#FFFFFF'; 
+                
+                if (shape === 'round') {
+                    visualizationDiv.style.borderRadius = '50%';
+                } else if (shape === 'heart') {
+                    visualizationDiv.style.borderRadius = '30% 30% 10% 10% / 40% 40% 10% 10%'; 
+                } else { // square
+                    visualizationDiv.style.borderRadius = '6px';
+                }
+
+                const shapeEmoji = shape === 'heart' ? '❤️' : (shape === 'round' ? '⭕' : '⬜');
+                
+                visualizationDiv.innerHTML = `
+                    <span style="font-size: 2em; margin-bottom: 5px;">${shapeEmoji}</span>
+                    ${message ? `<p style="font-size: 1em; font-weight: normal; margin: 5px;">"${message}"</p>` : ''}
+                    <p style="font-size: 0.9em; font-weight: normal; margin: 5px;">${size.toUpperCase()} | ${shape.toUpperCase()}</p>
+                    ${decorFlowers ? '<span style="font-size: 2em;">🌸</span>' : ''}
+                    ${decorSprinkles ? '<span style="font-size: 2em;">✨</span>' : ''}
+                `;
+            }
+
+            if (currentStep === totalSteps) {
+                updateReviewSummary(size, shape, flavor, frosting, decorText, message);
+            }
+        }
+        
+        function updateReviewSummary(size, shape, flavor, frosting, decorText, message) {
+            
+            let cakeBasePrice = BASE_PRICE;
+            const formData = new FormData(form);
+            
+            // Recalculate cake price excluding fulfillment option
+            document.querySelectorAll('input[name], select[name]').forEach(input => {
+                if (input.name !== 'fulfillment_type' && input.name !== 'fulfillment_zone') { 
+                    if (input.type === 'radio' && input.checked) {
+                        cakeBasePrice += parseInt(input.getAttribute('data-price') || 0);
+                    } else if (input.type === 'checkbox' && input.checked) {
+                        cakeBasePrice += parseInt(input.getAttribute('data-price') || 0);
+                    }
+                }
+            });
+
+            // Apply Select rules
+            cakeBasePrice += PRICE_RULES_FLAVOR[formData.get('flavor')] || 0;
+            cakeBasePrice += PRICE_RULES_FILLING[formData.get('filling')] || 0;
+            cakeBasePrice += PRICE_RULES_FROSTING[formData.get('frosting')] || 0;
+            
+            const finalPrice = calculatePrice(); // Total price (including delivery)
+            const reviewDiv = document.getElementById('review-summary');
+            
+            const imageInput = document.getElementById('reference-image');
+            const fileAttached = imageInput && imageInput.files.length > 0;
+            
+            // FULFILLMENT LOGIC for Display
+            const fulfillmentType = formData.get('fulfillment_type');
+            const fulfillmentZoneSelect = document.getElementById('fulfillment-zone');
+            
+            let fulfillmentCharge = 0;
+            let fulfillmentName = 'In-Store Pickup (FREE)';
+            
+            if (fulfillmentType === 'delivery' && fulfillmentZoneSelect) {
+                const selectedOption = fulfillmentZoneSelect.options[fulfillmentZoneSelect.selectedIndex];
+                fulfillmentCharge = parseInt(selectedOption.getAttribute('data-price') || 0);
+                fulfillmentName = selectedOption.textContent;
+                
+                if (fulfillmentCharge === 0 && selectedOption.value === 'none') {
+                    fulfillmentName = 'Zone Not Selected';
+                }
+            }
+
+            reviewDiv.innerHTML = `
+                <h3 style="color: var(--color-cta-main);">Your Custom Cake Details:</h3>
+                <div style="padding: 15px; background-color: #fcfcfc; border-radius: 4px; border: 1px solid #eee;">
+                    <p class="summary-line"><strong>Size & Servings:</strong> <span>${formData.get('size').toUpperCase()} (${document.querySelector(`input[name="size"]:checked + label p`).textContent})</span></p>
+                    <p class="summary-line"><strong>Shape:</strong> <span>${formData.get('shape').toUpperCase()}</span></p>
+                    <p class="summary-line"><strong>Base Flavor:</strong> <span>${formData.get('flavor').toUpperCase()}</span></p>
+                    <p class="summary-line"><strong>Frosting/Color:</strong> <span>${formData.get('frosting').toUpperCase()}</span></p>
+                    <p class="summary-line"><strong>Decorations:</strong> <span>${decorText.length > 0 ? decorText.join(', ') : 'NONE'}</span></p>
+                    <p style="margin-top: 15px;"><strong>Personal Message:</strong> ${message || 'No Message'}</p>
+                    
+                    <p class="summary-line" style="font-weight: bold; color: ${fileAttached ? 'green' : 'red'}; border-top: 1px dashed #ddd; margin-top: 10px; padding-top: 10px;">
+                        Reference Image: <span>${fileAttached ? `✅ ${imageInput.files[0].name}` : '❌ None Attached'}</span>
+                    </p>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Price Breakdown</h3>
+                <div style="padding: 15px; background-color: #fffaf0; border-radius: 4px; border: 1px solid #f0e6d2;">
+                    <p class="summary-line"><strong>Cake Base Cost:</strong> <span>KSh ${cakeBasePrice.toLocaleString('en-KE')}</span></p>
+                    <p class="summary-line"><strong>Fulfillment (${fulfillmentType === 'delivery' ? 'Delivery' : 'Pickup'}):</strong> <span>${fulfillmentCharge > 0 ? `+KSh ${fulfillmentCharge.toLocaleString('en-KE')}` : 'FREE'}</span></p>
+                    <p class="summary-line"><strong>Chosen Zone:</strong> <span>${fulfillmentName}</span></p>
+                </div>
+                
+                <h2 style="text-align: right; margin-top: 20px;">Final Price: <span style="color: red;">KSh ${finalPrice.toLocaleString('en-KE')}</span></h2>
+            `;
+        }
+
+        // --- STEP NAVIGATION FUNCTIONS ---
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.querySelector(`[data-step="${step}"]`).style.display = 'block';
+
+            stepIndicators.forEach(indicator => indicator.classList.remove('active'));
+            document.querySelector(`.step-indicator[data-step="${step}"]`).classList.add('active');
+
+            prevButton.style.display = step > 1 ? 'block' : 'none';
+            nextButton.style.display = step < totalSteps ? 'block' : 'none';
+            addCustomToCartButton.style.display = step === totalSteps ? 'block' : 'none';
+            
+            if (step === 5) {
+                nextButton.style.display = 'none';
+                updateReviewSummary(
+                    formData.get('size'), 
+                    formData.get('shape'), 
+                    formData.get('flavor'), 
+                    formData.get('frosting'), 
+                    [],
+                    formData.get('message')
+                );
+                handleFulfillmentChange();
+            }
+        }
+
+        function setupEventListeners() {
+            form = document.getElementById('cake-builder-form');
+            nextButton = document.getElementById('next-step');
+            prevButton = document.getElementById('prev-step');
+            customPriceDisplay = document.getElementById('custom-cake-price');
+            addCustomToCartButton = document.getElementById('add-custom-to-cart');
+            stepIndicators = document.querySelectorAll('.step-indicator');
+            
+            updateCartDisplay();
+            
+            nextButton.addEventListener('click', () => {
+                if (currentStep < totalSteps) { currentStep++; showStep(currentStep); }
+            });
+
+            prevButton.addEventListener('click', () => {
+                if (currentStep > 1) { currentStep--; showStep(currentStep); }
+            });
+
+            stepIndicators.forEach(indicator => {
+                indicator.addEventListener('click', (e) => {
+                    currentStep = parseInt(e.currentTarget.getAttribute('data-step'));
+                    showStep(currentStep);
+                });
+            });
+
+            if (form) {
+                form.addEventListener('change', () => {
+                    handleFulfillmentChange();
+                    updatePreview();
+                    calculatePrice();
+                });
+            }
+
+            // ADD TO CART LOGIC WITH DELIVERY DATA SAVING
+            if (addCustomToCartButton) {
+                addCustomToCartButton.addEventListener('click', () => {
+                    const finalPrice = calculatePrice();
+                    const fulfillmentType = document.querySelector('input[name="fulfillment_type"]:checked').value;
+                    const fulfillmentZoneSelect = document.getElementById('fulfillment-zone');
+                    const fulfillmentZone = fulfillmentZoneSelect.value;
+
+                    // Basic Validation for Delivery
+                    if (fulfillmentType === 'delivery' && fulfillmentZone === 'none') {
+                        alert("Please select a valid delivery zone.");
+                        return;
+                    }
+                    
+                    // CRITICAL STEP: Save fulfillment method to Local Storage
+                    const selectedOption = fulfillmentZoneSelect.options[fulfillmentZoneSelect.selectedIndex];
+                    const fulfillmentData = {
+                        type: fulfillmentType,
+                        price: fulfillmentType === 'delivery' ? parseInt(selectedOption.getAttribute('data-price') || 0) : 0,
+                        zoneName: fulfillmentType === 'delivery' ? selectedOption.textContent : 'In-Store Pickup'
+                    };
+
+                    localStorage.setItem('sweetbitesFulfillment', JSON.stringify(fulfillmentData));
+                    // END CRITICAL STEP
+
+                    // Collect main options for item name
+                    const formData = new FormData(form);
+                    const name = `${formData.get('size').toUpperCase()} ${formData.get('shape').toUpperCase()} Cake`;
+                    
+                    addToCart('CUSTOM-CAKE', name, finalPrice, 1);
+                    
+                    // Reset and navigate back to step 1
+                    form.reset();
+                    currentStep = 1;
+                    showStep(currentStep);
+                    updatePreview();
+                });
+            }
+            
+            // Initial load
+            const formData = new FormData(form);
+            showStep(currentStep);
+            updatePreview();
+            calculatePrice();
+        }
+
+        document.addEventListener('DOMContentLoaded', setupEventListeners);
+
+    </script>
+
+</body>
+</html>
